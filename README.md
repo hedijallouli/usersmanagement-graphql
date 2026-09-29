@@ -18,6 +18,16 @@ npm install
 
 For development, the code is using Babel for code compiling and nodemon for continuous execution 
 
+### Configuration
+
+The app reads its settings from environment variables (see `.env.example`):
+
+| Variable | Description |
+| --- | --- |
+| `DATABASE_URL` | MySQL connection string, e.g. `mysql://user:password@localhost:3306/usersmanagement` |
+| `JWT_SECRET` | Secret used to sign and verify JWTs |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | SMTP server used to send password-recovery emails (e.g. a Mailtrap inbox) |
+
 ## Built With
 
 * [NodeJS](https://nodejs.org/en/) - the web server used
@@ -26,7 +36,7 @@ For development, the code is using Babel for code compiling and nodemon for cont
 
 ## Authors
 
-* **Hedi Jallouli** - *Initial work* - [Github profil](https://github.com/hedijalloui)
+* **Hedi Jallouli** - *Initial work* - [Github profil](https://github.com/hedijallouli)
 
 
 ## License

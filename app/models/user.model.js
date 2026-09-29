@@ -1,7 +1,7 @@
 const Sequelize = require('sequelize');
 const { DataTypes } = require("sequelize");
 
-const path = 'mysql://root:root@localhost:8889/batata';
+const path = process.env.DATABASE_URL;
 const sequelize = new Sequelize(path, {
     logging: true
 });

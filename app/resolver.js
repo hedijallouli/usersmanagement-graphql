@@ -45,7 +45,7 @@ export const resolvers = {
             }
 
             const jwt = require('jsonwebtoken');
-            const token = jwt.sign({ id: u.id }, 'batata');
+            const token = jwt.sign({ id: u.id }, process.env.JWT_SECRET);
             return {
                 success: true,
                 message: u.name + " connected succefuly",
@@ -227,11 +227,11 @@ export const resolvers = {
 
             // Email them the token
             var transport = nodemailer.createTransport({
-                host: "smtp.mailtrap.io",
-                port: 2525,
+                host: process.env.SMTP_HOST,
+                port: process.env.SMTP_PORT,
                 auth: {
-                  user: "79e40f29a02bd0",
-                  pass: "0ba24f8bc3d5fe"
+                  user: process.env.SMTP_USER,
+                  pass: process.env.SMTP_PASS
                 }
               });
               var mailOptions = {

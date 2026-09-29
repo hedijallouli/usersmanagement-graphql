@@ -8,7 +8,7 @@ const app = express();
 
 var jwt = require('express-jwt');
 const auth = jwt({
-  secret: 'batata',
+  secret: process.env.JWT_SECRET,
   credentialsRequired: false,
   algorithms: ['HS256']
 })
